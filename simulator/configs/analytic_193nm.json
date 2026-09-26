@@ -1,0 +1,20 @@
+{
+  "wavelength_um": 0.193,
+  "na": 1.35,
+  "ambient_n": 1.44,
+  "sigma_inner": 0.6,
+  "sigma_outer": 0.9,
+  "radial_samples": 8,
+  "angular_samples": 32,
+  "physical_window_um": 2.56,
+  "native_pixel_nm": 5.0,
+  "vector_mode": "unpolarized",
+  "obliquity": "inverse_sqrt_cos",
+  "rank": 60,
+  "open_field_intensity": 0.7943214774,
+  "background_intensity": 0.06,
+  "background_phase_deg": 180.0,
+  "resist_threshold": 0.0873,
+  "resist_gain": 100.0,
+  "focus_nm": [-30.0, 0.0, 30.0]
+}

@@ -1,0 +1,485 @@
+{
+  "schema": "vpevolve.dataset/1",
+  "cases": [
+    {
+      "case_id": "poly_01",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "very_sparse",
+      "core_bbox_um": [
+        7.691399999999999,
+        7.7543,
+        17.691399999999998,
+        17.754299999999997
+      ],
+      "layout_sha256": "aa10373ce5f9e4771245a3c9981627857c92f9ff7c983744b2f2743e2baa117c",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_02",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "very_sparse",
+      "core_bbox_um": [
+        3.2260999999999997,
+        3.9267999999999996,
+        13.226099999999999,
+        13.926799999999998
+      ],
+      "layout_sha256": "80def70a749f71e99f4bc8d6069ba6677ef805d754449503b7ee26ed1557747a",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_03",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "sparse",
+      "core_bbox_um": [
+        7.3850999999999996,
+        5.736299999999999,
+        17.385099999999998,
+        15.736299999999998
+      ],
+      "layout_sha256": "bfe68b4ed1f6c21866e22fad4e20f3a07496d8088bfb6f7e33589401e83f5a23",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_04",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "sparse",
+      "core_bbox_um": [
+        5.8496,
+        7.0238,
+        15.849599999999999,
+        17.023799999999998
+      ],
+      "layout_sha256": "19d080d85ae0bda0302a0f723675273f18ffdd246c97545286e0959fb364d383",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_05",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "medium",
+      "core_bbox_um": [
+        6.298299999999999,
+        5.210699999999999,
+        16.298299999999998,
+        15.2107
+      ],
+      "layout_sha256": "55239961d05a6dab7a2d2e3198ea7d96b05bde5cad86a7e2f7bf4dc36f62e210",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_06",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "medium",
+      "core_bbox_um": [
+        3.5039999999999996,
+        7.151699999999999,
+        13.504,
+        17.151699999999998
+      ],
+      "layout_sha256": "81231a6333b016b5e89d02ba834e5eb646857d0f2d6a34983b0af8b0d792e10b",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_07",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "dense",
+      "core_bbox_um": [
+        7.1819,
+        4.4201,
+        17.1819,
+        14.420099999999998
+      ],
+      "layout_sha256": "c6f223edb5ec557ad97a286d39c0dc4955c4fecce7044a97d574be6e144fd433",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_08",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "dense",
+      "core_bbox_um": [
+        2.2068,
+        3.6222,
+        12.2068,
+        13.6222
+      ],
+      "layout_sha256": "c8da21b3ee6f7c021bf8ea97c73e96b3cf5045e5796cd3f20586a006fdf25a88",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_09",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "very_dense",
+      "core_bbox_um": [
+        3.2245999999999997,
+        7.180299999999999,
+        13.224599999999999,
+        17.1803
+      ],
+      "layout_sha256": "d7146fa6de1a587e0c808267401050488838f4842b2dc676dd4f8bb61b7f187a",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "poly_10",
+      "domain": "poly",
+      "target_layer": [
+        9,
+        0
+      ],
+      "pattern_family": "very_dense",
+      "core_bbox_um": [
+        3.2449999999999997,
+        7.794199999999999,
+        13.245,
+        17.7942
+      ],
+      "layout_sha256": "a48f4f2a0d5f4512ce11770fa4499f11ff72496c9ce7eb400ddbeef4069a2dc0",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_01",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "very_sparse",
+      "core_bbox_um": [
+        3.9894999999999996,
+        3.0627999999999997,
+        13.9895,
+        13.0628
+      ],
+      "layout_sha256": "cce0ab7307b2b64cd625fa1b776949cd17a715c6223308588a8112d13e255079",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_02",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "very_sparse",
+      "core_bbox_um": [
+        6.675999999999999,
+        6.9315,
+        16.676,
+        16.9315
+      ],
+      "layout_sha256": "cb6facdb4e9ff644071a5b414fae661a6e5027615ca56e6160cd4de6f2751dc3",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_03",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "sparse",
+      "core_bbox_um": [
+        4.5398,
+        3.2116,
+        14.5398,
+        13.211599999999999
+      ],
+      "layout_sha256": "8c04b397a538a7b24e0f5549c751cfd73fda90d53d964eaa4ecb60c6137881a4",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_04",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "sparse",
+      "core_bbox_um": [
+        4.3968,
+        6.592899999999999,
+        14.396799999999999,
+        16.5929
+      ],
+      "layout_sha256": "d76d076522ecb79bb1e1a4fda36f8c3d7aa042c29e21f3b95571994c3ee7eaa9",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_05",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "medium",
+      "core_bbox_um": [
+        3.8823,
+        3.0025,
+        13.882299999999999,
+        13.0025
+      ],
+      "layout_sha256": "53ffc1cad2de4bbd8bcf2e96892226400ee5601888e2bd176dfec5388fb9ddce",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_06",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "medium",
+      "core_bbox_um": [
+        2.5601,
+        5.794199999999999,
+        12.560099999999998,
+        15.794199999999998
+      ],
+      "layout_sha256": "87041637eb4f521919ddfdbe940033db4db874792cba19ea15743908819109b9",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_07",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "dense",
+      "core_bbox_um": [
+        3.7522999999999995,
+        5.3054,
+        13.752299999999998,
+        15.305399999999999
+      ],
+      "layout_sha256": "de5961a7ca4f7c85213350339903f56de23eb9e30ce92a579055807aa532dfd1",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_08",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "dense",
+      "core_bbox_um": [
+        5.084599999999999,
+        7.767999999999999,
+        15.084599999999998,
+        17.767999999999997
+      ],
+      "layout_sha256": "79f80619dcbfc2727e81dcd4d2022e65cf16768641a00d5ce88db739c73c54fc",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_09",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "very_dense",
+      "core_bbox_um": [
+        6.0588999999999995,
+        6.1632,
+        16.058899999999998,
+        16.1632
+      ],
+      "layout_sha256": "155ef4938bb573946d69da9ae4308fa25b31bcf8b45a5956098c840c06676063",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    },
+    {
+      "case_id": "metal_10",
+      "domain": "metal",
+      "target_layer": [
+        11,
+        0
+      ],
+      "pattern_family": "very_dense",
+      "core_bbox_um": [
+        2.3356,
+        7.1362,
+        12.3356,
+        17.1362
+      ],
+      "layout_sha256": "62bb3f7697e35e31f41cd56ad50300825ece84b148102148dfa4fc39c8f1b436",
+      "measurement": {
+        "spacing_um": 0.001,
+        "endpoint_inset_um": 9.999999999999999e-05,
+        "corner_approach_um": 0.025,
+        "search_radius_um": 0.2,
+        "nearest_tie_um": 4.9999999999999996e-05,
+        "hotspot_separation_um": 0.05
+      }
+    }
+  ]
+}

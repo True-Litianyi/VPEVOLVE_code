@@ -1,0 +1,12 @@
+{
+  "calibre": {
+    "home": "data/private/calibre",
+    "license_file": "data/private/license/license.dat",
+    "model_root": "data/private/lithography",
+    "threads": 2,
+    "litho_threads": 2,
+    "max_concurrent_jobs": 1,
+    "capacity_timeout": 3600
+  },
+  "mrc_profile_nm": 20
+}

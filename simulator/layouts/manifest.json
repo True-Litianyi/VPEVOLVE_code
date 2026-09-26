@@ -1,0 +1,472 @@
+{
+  "schema": "vpevolve.open_layouts/v1",
+  "coordinate_units": "micrometers",
+  "source": "FreePDK45-generated full-chip layout windows",
+  "scoring_core_um": [
+    10,
+    10
+  ],
+  "context_halo_um": 2,
+  "layouts": [
+    {
+      "case": "metal1-27-very_sparse-x0-y400",
+      "file": "metal1-27-very_sparse-x0-y400.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "very_sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.9895,
+        3.0628,
+        13.9895,
+        13.0628
+      ],
+      "context_bbox_um": [
+        1.9895,
+        1.0628,
+        15.9895,
+        15.0628
+      ],
+      "sha256": "cce0ab7307b2b64cd625fa1b776949cd17a715c6223308588a8112d13e255079",
+      "bytes": 18358
+    },
+    {
+      "case": "metal1-29-very_sparse-x760-y620",
+      "file": "metal1-29-very_sparse-x760-y620.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "very_sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        6.676,
+        6.9315,
+        16.676,
+        16.9315
+      ],
+      "context_bbox_um": [
+        4.676,
+        4.9315,
+        18.676,
+        18.9315
+      ],
+      "sha256": "cb6facdb4e9ff644071a5b414fae661a6e5027615ca56e6160cd4de6f2751dc3",
+      "bytes": 52662
+    },
+    {
+      "case": "metal1-31-sparse-x380-y340",
+      "file": "metal1-31-sparse-x380-y340.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        4.5398,
+        3.2116,
+        14.5398,
+        13.2116
+      ],
+      "context_bbox_um": [
+        2.5398,
+        1.2116,
+        16.5398,
+        15.2116
+      ],
+      "sha256": "8c04b397a538a7b24e0f5549c751cfd73fda90d53d964eaa4ecb60c6137881a4",
+      "bytes": 56694
+    },
+    {
+      "case": "metal1-34-sparse-x180-y420",
+      "file": "metal1-34-sparse-x180-y420.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        4.3968,
+        6.5929,
+        14.3968,
+        16.5929
+      ],
+      "context_bbox_um": [
+        2.3968,
+        4.5929,
+        16.3968,
+        18.5929
+      ],
+      "sha256": "d76d076522ecb79bb1e1a4fda36f8c3d7aa042c29e21f3b95571994c3ee7eaa9",
+      "bytes": 55286
+    },
+    {
+      "case": "metal1-36-medium-x540-y180",
+      "file": "metal1-36-medium-x540-y180.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "medium",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.8823,
+        3.0025,
+        13.8823,
+        13.0025
+      ],
+      "context_bbox_um": [
+        1.8823,
+        1.0025,
+        15.8823,
+        15.0025
+      ],
+      "sha256": "53ffc1cad2de4bbd8bcf2e96892226400ee5601888e2bd176dfec5388fb9ddce",
+      "bytes": 49478
+    },
+    {
+      "case": "metal1-40-medium-x380-y240",
+      "file": "metal1-40-medium-x380-y240.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "medium",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        2.5601,
+        5.7942,
+        12.5601,
+        15.7942
+      ],
+      "context_bbox_um": [
+        0.5601,
+        3.7942,
+        14.5601,
+        17.7942
+      ],
+      "sha256": "87041637eb4f521919ddfdbe940033db4db874792cba19ea15743908819109b9",
+      "bytes": 56486
+    },
+    {
+      "case": "metal1-44-dense-x20-y740",
+      "file": "metal1-44-dense-x20-y740.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.7523,
+        5.3054,
+        13.7523,
+        15.3054
+      ],
+      "context_bbox_um": [
+        1.7523,
+        3.3054,
+        15.7523,
+        17.3054
+      ],
+      "sha256": "de5961a7ca4f7c85213350339903f56de23eb9e30ce92a579055807aa532dfd1",
+      "bytes": 60806
+    },
+    {
+      "case": "metal1-45-dense-x680-y540",
+      "file": "metal1-45-dense-x680-y540.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        5.0846,
+        7.768,
+        15.0846,
+        17.768
+      ],
+      "context_bbox_um": [
+        3.0846,
+        5.768,
+        17.0846,
+        19.768
+      ],
+      "sha256": "79f80619dcbfc2727e81dcd4d2022e65cf16768641a00d5ce88db739c73c54fc",
+      "bytes": 62086
+    },
+    {
+      "case": "metal1-47-very_dense-x80-y220",
+      "file": "metal1-47-very_dense-x80-y220.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "very_dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        6.0589,
+        6.1632,
+        16.0589,
+        16.1632
+      ],
+      "context_bbox_um": [
+        4.0589,
+        4.1632,
+        18.0589,
+        18.1632
+      ],
+      "sha256": "155ef4938bb573946d69da9ae4308fa25b31bcf8b45a5956098c840c06676063",
+      "bytes": 61110
+    },
+    {
+      "case": "metal1-50-very_dense-x640-y360",
+      "file": "metal1-50-very_dense-x640-y360.gds",
+      "layer": "Metal1",
+      "gds_layer": 11,
+      "datatype": 0,
+      "density": "very_dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        2.3356,
+        7.1362,
+        12.3356,
+        17.1362
+      ],
+      "context_bbox_um": [
+        0.3356,
+        5.1362,
+        14.3356,
+        19.1362
+      ],
+      "sha256": "62bb3f7697e35e31f41cd56ad50300825ece84b148102148dfa4fc39c8f1b436",
+      "bytes": 61734
+    },
+    {
+      "case": "poly-02-very_sparse-x140-y0",
+      "file": "poly-02-very_sparse-x140-y0.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "very_sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        7.6914,
+        7.7543,
+        17.6914,
+        17.7543
+      ],
+      "context_bbox_um": [
+        5.6914,
+        5.7543,
+        19.6914,
+        19.7543
+      ],
+      "sha256": "aa10373ce5f9e4771245a3c9981627857c92f9ff7c983744b2f2743e2baa117c",
+      "bytes": 19430
+    },
+    {
+      "case": "poly-05-very_sparse-x280-y580",
+      "file": "poly-05-very_sparse-x280-y580.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "very_sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.2261,
+        3.9268,
+        13.2261,
+        13.9268
+      ],
+      "context_bbox_um": [
+        1.2261,
+        1.9268,
+        15.2261,
+        15.9268
+      ],
+      "sha256": "80def70a749f71e99f4bc8d6069ba6677ef805d754449503b7ee26ed1557747a",
+      "bytes": 41094
+    },
+    {
+      "case": "poly-06-sparse-x480-y440",
+      "file": "poly-06-sparse-x480-y440.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        7.3851,
+        5.7363,
+        17.3851,
+        15.7363
+      ],
+      "context_bbox_um": [
+        5.3851,
+        3.7363,
+        19.3851,
+        17.7363
+      ],
+      "sha256": "bfe68b4ed1f6c21866e22fad4e20f3a07496d8088bfb6f7e33589401e83f5a23",
+      "bytes": 41718
+    },
+    {
+      "case": "poly-10-sparse-x420-y560",
+      "file": "poly-10-sparse-x420-y560.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "sparse",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        5.8496,
+        7.0238,
+        15.8496,
+        17.0238
+      ],
+      "context_bbox_um": [
+        3.8496,
+        5.0238,
+        17.8496,
+        19.0238
+      ],
+      "sha256": "19d080d85ae0bda0302a0f723675273f18ffdd246c97545286e0959fb364d383",
+      "bytes": 43702
+    },
+    {
+      "case": "poly-12-medium-x500-y260",
+      "file": "poly-12-medium-x500-y260.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "medium",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        6.2983,
+        5.2107,
+        16.2983,
+        15.2107
+      ],
+      "context_bbox_um": [
+        4.2983,
+        3.2107,
+        18.2983,
+        17.2107
+      ],
+      "sha256": "55239961d05a6dab7a2d2e3198ea7d96b05bde5cad86a7e2f7bf4dc36f62e210",
+      "bytes": 41942
+    },
+    {
+      "case": "poly-14-medium-x360-y440",
+      "file": "poly-14-medium-x360-y440.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "medium",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.504,
+        7.1517,
+        13.504,
+        17.1517
+      ],
+      "context_bbox_um": [
+        1.504,
+        5.1517,
+        15.504,
+        19.1517
+      ],
+      "sha256": "81231a6333b016b5e89d02ba834e5eb646857d0f2d6a34983b0af8b0d792e10b",
+      "bytes": 44438
+    },
+    {
+      "case": "poly-19-dense-x240-y480",
+      "file": "poly-19-dense-x240-y480.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        7.1819,
+        4.4201,
+        17.1819,
+        14.4201
+      ],
+      "context_bbox_um": [
+        5.1819,
+        2.4201,
+        19.1819,
+        16.4201
+      ],
+      "sha256": "c6f223edb5ec557ad97a286d39c0dc4955c4fecce7044a97d574be6e144fd433",
+      "bytes": 43750
+    },
+    {
+      "case": "poly-20-dense-x420-y700",
+      "file": "poly-20-dense-x420-y700.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        2.2068,
+        3.6222,
+        12.2068,
+        13.6222
+      ],
+      "context_bbox_um": [
+        0.2068,
+        1.6222,
+        14.2068,
+        15.6222
+      ],
+      "sha256": "c8da21b3ee6f7c021bf8ea97c73e96b3cf5045e5796cd3f20586a006fdf25a88",
+      "bytes": 41990
+    },
+    {
+      "case": "poly-21-very_dense-x640-y20",
+      "file": "poly-21-very_dense-x640-y20.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "very_dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.2246,
+        7.1803,
+        13.2246,
+        17.1803
+      ],
+      "context_bbox_um": [
+        1.2246,
+        5.1803,
+        15.2246,
+        19.1803
+      ],
+      "sha256": "d7146fa6de1a587e0c808267401050488838f4842b2dc676dd4f8bb61b7f187a",
+      "bytes": 47878
+    },
+    {
+      "case": "poly-22-very_dense-x800-y80",
+      "file": "poly-22-very_dense-x800-y80.gds",
+      "layer": "Poly",
+      "gds_layer": 9,
+      "datatype": 0,
+      "density": "very_dense",
+      "dbu_um": 9.999999999999999e-05,
+      "core_bbox_um": [
+        3.245,
+        7.7942,
+        13.245,
+        17.7942
+      ],
+      "context_bbox_um": [
+        1.245,
+        5.7942,
+        15.245,
+        19.7942
+      ],
+      "sha256": "a48f4f2a0d5f4512ce11770fa4499f11ff72496c9ce7eb400ddbeef4069a2dc0",
+      "bytes": 43558
+    }
+  ]
+}

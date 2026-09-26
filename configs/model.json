@@ -1,0 +1,23 @@
+{
+  "api_key_env": null,
+  "base_url": "http://127.0.0.1:8000/v1",
+  "compaction": {
+    "enabled": true,
+    "keepRecentTokens": 8192,
+    "reserveTokens": 32768
+  },
+  "context_margin": 512,
+  "context_window": 131072,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "max_tokens": 4096,
+  "model": "Qwen/Qwen3.6-27B",
+  "session_timeout_s": 3600,
+  "supports_seed": true,
+  "temperature": 0,
+  "thinking": "off",
+  "tokenize_endpoint": "http://127.0.0.1:8000/tokenize"
+}

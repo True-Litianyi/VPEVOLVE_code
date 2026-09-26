@@ -1,0 +1,11 @@
+{
+  "schema": "vpevolve.project/v1",
+  "paths": {
+    "data": "data",
+    "assets": "data/assets",
+    "runs": "data/runs",
+    "cache": "data/cache",
+    "tools": "data/tools",
+    "envs": "data/envs"
+  }
+}
