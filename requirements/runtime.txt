@@ -2,4 +2,3 @@ numpy==2.2.6
 klayout==0.30.4.post1
 setuptools==83.0.0
 wheel==0.47.0
-ruff==0.16.8

@@ -1,102 +1,148 @@
-# VPEvolve: code, simulator, and layouts
+<h1 align="center">VPEvolve</h1>
+<h3 align="center">A Self-Evolving Virtual Process Engineer for Computational Lithography</h3>
 
-This repository contains the VPEvolve recipe-development code, a standalone
-differentiable lithography simulator, and the 20 FreePDK45-derived GDS windows
-used in the study. The release is Apache-2.0 licensed.
+<p align="center">
+  <a href="https://arxiv.org/abs/2609.32473"><img src="https://img.shields.io/badge/Paper-arXiv%202609.32473-EA4335?logo=arxiv&logoColor=white" alt="Paper"></a>
+  <a href="https://true-litianyi.github.io/VPEVOLVE/"><img src="https://img.shields.io/badge/Project-VPEvolve-7952B3" alt="Project VPEvolve"></a>
+  <a href="#evolution-dynamics"><img src="https://img.shields.io/badge/Trace-Evolution%20Dynamics-4285F4" alt="Evolution Dynamics"></a>
+  <a href="simulator/README.md"><img src="https://img.shields.io/badge/Simulator-DiffLitho-FBBC04" alt="Lithography Simulator"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-34A853" alt="License"></a>
+</p>
 
-- **Agent and experiment code:** `src/vpevolve/`, `experiments/`, `configs/`, and
-  the initial recipes in `data/assets/cases/`.
-- **Standalone simulator:** `simulator/`, with its own installation guide,
-  analytic optical modes, examples, and tests.
-- **Data:** 10 Poly and 10 Metal1 GDS windows in `data/assets/cases/`;
-  `data/assets/cases.json` records their layer, scoring core, and SHA-256 hashes.
-- **Direct downloads:** `downloads/vpevolve-full-source-0.4.0.zip` contains
-  the agent, simulator, and layouts; `downloads/vpevolve-open-testbed-0.1.0.zip`
-  contains the standalone simulator and layouts; `downloads/vpevolve-20-gds.zip`
-  contains the layout set and manifest.
+Optical proximity correction (OPC) recipes are not fixed parameter vectors:
+process engineers combine global model-based settings with pattern-specific
+local rules that grow as new lithography hotspots appear.
 
-The agent experiment pipeline requires a separately licensed commercial
-lithography tool and process model. The standalone simulator supports optical
-and resist simulation; it is not a replacement for the commercial OPC recipe
-correction and evaluation pipeline.
+**VPEvolve** couples an executable **VPE harness** with a versioned **Skill Bank**
+so a frozen language model can develop OPC recipes through measured
+commercial-tool trials. It connects two decoupled updates while keeping model
+weights fixed:
 
-## Agent setup and experiments
+* **Recipe evolution** translates hotspot diagnoses into global parameter edits
+  and pattern-matched local correction rules, compiles them against protected
+  physical contracts, and retains only feasible improvements on fixed
+  measurement gauges.
+* **Experience evolution** reflects on every measured trial (retained or
+  rejected) and updates scoped, evidence-linked engineering judgments with
+  programmatic revision checks to guide subsequent trials.
 
-OPC recipe optimization with a Pi agent harness and measured, online experience.
-The package includes 10 Poly and 10 Metal cases, initial recipes, and configurations
-for the main method and four ablations. Every run starts with an **empty experience
-store** and fixed engineering guidance; there is no preloaded historical bank.
+<p align="center">
+  <a href="assets/teaser.png">
+    <img src="assets/teaser.png" alt="From manual OPC recipe development to VPEvolve" width="100%">
+  </a>
+</p>
 
-## Setup
+In the paper, VPEvolve reduces mean maximum EPE from **18.294 to 5.361 nm** on
+Poly (−70.7%) and from **22.052 to 15.692 nm** on Metal1 (−28.8%) across 20
+FreePDK45 layout windows (10 per layer), with ten candidate trials per window.
+All retained recipes satisfy the manufacturability and quality constraints.
 
-Requires Python 3.12+, Node.js 24+, a local Qwen service, and your own licensed
-Calibre installation and compatible lithography model. **Calibre binaries,
-licenses, and optical/resist models are not distributed.** No substitute model
-or simulated evaluation is used when these dependencies are missing.
+This repository includes the **VPE harness**, **Skill Bank**, and **closed-loop
+recipe optimization pipeline**, a runtime-independent agent interface with Pi
+as the default runtime, **20 FreePDK45 layout windows**, and a standalone
+**differentiable lithography simulator**.
 
-Install the Python and Pi dependencies:
+## Evolution dynamics
+
+<p align="center">
+  <a href="assets/evolution_dynamics.gif">
+    <img src="assets/evolution_dynamics.gif" alt="10-trial measured evolution on a dense Metal1 window" width="100%">
+  </a>
+</p>
+<p align="center">
+  <em>Dense Metal1 over 10 trials (22.78 → 14.91 nm Max EPE, −34.5%, zero MRC/SRAF violations): global tuning, local rule synthesis and refinement, and automatic transition to new bottlenecks.</em>
+</p>
+
+## Quick start
+
+### Install
+
+VPEvolve requires **Linux, Python 3.12+, and Node.js 24+**.
 
 ```bash
 bash scripts/install.sh
 ```
 
-Place your external dependencies at these locations, or change `configs/site.json`
-to point to existing installations:
+### Configure
 
-```text
-data/private/calibre/bin/calibre
-data/private/calibre/bin/pdl_lib_mgr
-data/private/license/license.dat
-data/private/lithography/models/Lithomodel
-data/private/lithography/models/...          # referenced optical/resist files
-```
+Provide your own Calibre installation, license, process model, and a tool-calling,
+OpenAI-compatible inference endpoint.
 
-The initial recipes use `@LITHO_MODEL_ROOT@`; preparation binds it to your
-`calibre.model_root`. Your model files must match the model names referenced by
-the recipes. If your model uses another organization, adapt the recipe references.
-Configure the local model name, endpoint, and context limits in `configs/model.json`.
-Optional vLLM startup is provided by `scripts/serve-vllm.sh`; select the weights,
-GPUs, tensor parallelism, and memory fraction explicitly through its environment variables.
-Keep `data/private/` out of any release archive; Git ignores it.
+- **[`configs/site.json`](configs/site.json)** — Set `home`, `license_file`, and `model_root`. The model directory must contain `models/Lithomodel` and its referenced files.
+- **[`configs/model.json`](configs/model.json)** — Set `base_url` and `model`. Use `api_key_env` for authentication. Set `tokenize_endpoint` to the matching tokenizer service or remove it if unavailable.
+- **[`configs/run.json`](configs/run.json)** — Defines the experiment budgets, evaluation protocol, and model settings for each role.
 
-## Experiments
+### Run
+
+Each window starts with an empty Skill Bank and an independent budget of ten
+candidate trials. The initial recipe and final retained recipe are evaluated
+separately.
 
 ```bash
-# Check dependencies and prepare inputs without model or Calibre calls.
-bash scripts/run.sh --arms full frozen without_m1 without_m2 without_m3 --prepare-only
+# Validate inputs and prepare measurement gauges
+bash scripts/run.sh --case poly_07 --prepare-only
 
-# Main method, both layers, 10 optimization rounds per case.
-bash scripts/run.sh --arms full
+# Evaluate the initial recipe without an LLM
+bash scripts/run.sh --case poly_07 --baseline-only
 
-# Ablations, sharing the same empty-start protocol.
-bash scripts/run.sh --arms frozen without_m1 without_m2 without_m3
+# Optimize a single layout window
+bash scripts/run.sh --case poly_07
+
+# Run a full layer or all 20 windows
+bash scripts/run.sh --layer poly
+bash scripts/run.sh --layer metal
+bash scripts/run.sh
 ```
 
-Use `--layer poly` / `--layer metal`, `--case poly_01`, or `--workers N` to select
-cases and concurrency. Full reuses and revises experience from its own trials.
-Frozen disables online updates and exposes only the current recipe, latest
-feedback, and fixed guidance. The other ablations replace domain reflection
-(`without_m1`), condition-aware revision (`without_m2`), or prospective advice
-(`without_m3`). Outputs and resumable state are written to `data/runs/`.
+Use `--workers` to process independent windows in parallel. Completed windows
+are reused when their inputs and configuration remain unchanged. Use a fresh
+`--output` under `data/runs/` for an independent run.
 
-Fixed measurement points are generated from the supplied layouts and the settings
-in `data/assets/cases.json`. They are independent of the optical model; Calibre
-uses your model to produce the contours that are measured at those points.
-Exact numerical agreement additionally requires matching process models and tool
-versions. Empty-start runs are a different protocol from earlier source-seeded results.
+### Results
 
-## Layout
+Each directory under `data/runs/vpevolve/runs/<case_id>/` contains a final
+`REPORT.json`, physical measurements (`trials/`), trial evidence (`evidence/`),
+and Skill Bank revisions (`memory/`).
 
-```text
-src/vpevolve/        algorithm, Pi interface, and physical evaluation
-configs/            model, site, and experiment configurations
-experiments/run.py  common main/ablation entrypoint
-scripts/            installation and launch helpers
-data/assets/cases/  layouts and initial recipes; poly_01..10, metal_01..10
+```bash
+# Summarize completed windows
+python3.12 -I scripts/summarize.py --partial
+
+# Aggregate all 20 windows using the Table 1 metrics
+python3.12 -I scripts/summarize.py
 ```
+
+## Differentiable lithography simulator
+
+For computational lithography and EDA research without commercial tool licenses,
+[`simulator/`](simulator/README.md) provides a standalone PyTorch differentiable
+high-NA TCC/SOCS optical and resist simulator, prebuilt focus modes
+(`-30 / 0 / +30 nm`), and all 20 FreePDK45 GDS windows (`10 Poly`, `10 Metal1`).
+
+```bash
+cd simulator
+python -m pip install -e .
+
+python tools/gds_to_mask.py \
+  poly-19-dense-x240-y480 mask.png \
+  --bbox-um 10 6 11 7 \
+  --pixel-nm 5
+
+diff-litho-infer mask.png outputs/poly19 \
+  --config configs/analytic_193nm.json \
+  --modes modes \
+  --input-pixel-nm 5 \
+  --device cpu
+```
+
+See [`simulator/README.md`](simulator/README.md) for the differentiable PyTorch
+API, optical configuration, and tests.
 
 ## License
 
-This project is licensed under the [Apache License 2.0](LICENSE).
-The adapted ACE prompt templates retain their bundled license. Calibre, its
-licenses, and user-supplied process models are not included in this distribution.
+Copyright 2026 VPEvolve contributors. VPEvolve is licensed under the
+[Apache License 2.0](LICENSE). The reflection and curation templates are
+adapted from [ACE](https://github.com/ace-agent/ace)
+([license](third_party/licenses/ace.LICENSE)). The [layout windows](simulator/layouts/)
+were cropped from full-chip designs generated with [FreePDK45](https://eda.ncsu.edu/freepdk/freepdk45/)
+from NC State EDA.
