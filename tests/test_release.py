@@ -38,6 +38,7 @@ from vpevolve.vpe_harness.actions import (
 from vpevolve.vpe_harness.actor import instructions
 from vpevolve.vpe_harness.observation import (
     evidence_summary,
+    main_geometry,
     spatial_response,
 )
 from vpevolve.vpe_harness.state import Budget
@@ -516,6 +517,30 @@ class HarnessTests(unittest.TestCase):
             "Skill Bank",
         ):
             self.assertNotIn(term, manual)
+
+    def test_geometry_uses_main_controls_and_all_iteration_blocks(self):
+        base = self.deck.read_text()
+        edges = [{"target_edge_length_um": n} for n in (0.135, 0.2, 0.27)]
+        geometry = main_geometry(catalog(base), edges)
+        self.assertEqual(geometry["main_nm"]["fragment_max"], 60)
+        self.assertEqual(geometry["iteration_blocks"], [5, 1, 1, 1, 2])
+        self.assertEqual(geometry["steps"], 10)
+        self.assertEqual(geometry["travel_ceiling_nm"], 50)
+        self.assertEqual(geometry["step_over_min_piece"], 0.2)
+        self.assertEqual(geometry["shorter_than_minlen"], 1)
+        self.assertEqual(geometry["minlen_nm"], 200)
+        self.assertEqual(geometry["visible_edge_lengths_nm"], [135, 200, 270])
+        self.assertEqual(
+            main_geometry(catalog(base), edges[1:])["shorter_than_minlen"], 0
+        )
+        self.assertNotIn("scale_test", geometry)
+        changed = base.replace(" -minlen 0.200", "").replace(
+            "OPC_ITERATION 5", "OPC_ITERATION 4"
+        )
+        updated = main_geometry(catalog(changed), edges)
+        self.assertEqual(updated["travel_ceiling_nm"], 45)
+        self.assertNotIn("minlen_nm", updated)
+        self.assertNotIn("shorter_than_minlen", updated)
 
     def test_numeric_trial_order_after_reload(self):
         self.state["evidence"] = {

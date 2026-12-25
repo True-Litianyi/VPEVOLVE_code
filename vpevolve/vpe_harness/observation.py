@@ -199,6 +199,46 @@ def proposal_view(evidence):
     }
 
 
+def main_geometry(lines, hotspots):
+    rows = [row for row in lines if row["scope"] == "denseopc_options METAL_OPTS"]
+    settings = {row["command"]: row["line"].split()[1:] for row in rows}
+    sizes = {
+        name: round(float(settings[name][0]) * 1000, 5)
+        for name in (
+            "fragment_min",
+            "fragment_max",
+            "max_iter_movement",
+            "max_opc_move",
+        )
+    }
+    blocks = [
+        int(row["line"].split()[1]) for row in rows if row["command"] == "OPC_ITERATION"
+    ]
+    step = sizes["max_iter_movement"]
+    context = {
+        "main_nm": sizes,
+        "iteration_blocks": blocks,
+        "steps": sum(blocks),
+        "step_over_min_piece": round(step / sizes["fragment_min"], 4),
+        "travel_ceiling_nm": min(sizes["max_opc_move"], sum(blocks) * step),
+        "interpretation": "Configured lengths and upper bounds. Actual motion and printed error can differ.",
+    }
+    arguments = settings["fragment_max"]
+    if "-minlen" in arguments:
+        threshold = round(float(arguments[arguments.index("-minlen") + 1]) * 1000, 5)
+        lengths = [
+            round(h["target_edge_length_um"] * 1000, 5)
+            for h in hotspots
+            if h.get("target_edge_length_um") is not None
+        ]
+        context.update(
+            minlen_nm=threshold,
+            visible_edge_lengths_nm=lengths,
+            shorter_than_minlen=sum(v < threshold for v in lengths),
+        )
+    return context
+
+
 def response_profile(evidence, r0, quality_ratio):
     if evidence.get("measurement_valid") is not True:
         return {"measurement": "unknown", "objective_response": "unknown"}
