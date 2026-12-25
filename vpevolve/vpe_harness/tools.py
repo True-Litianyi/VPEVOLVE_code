@@ -22,6 +22,7 @@ from .actions import (
 )
 from .presentation import display_blocks, layout_case
 from .observation import (
+    main_geometry,
     compact_hotspot,
     evidence_summary,
     observe,
@@ -618,6 +619,7 @@ class ToolDispatcher:
             }
         self.delivered_state.add(fingerprint)
         value["state_id"] = fingerprint
+        value["main_geometry"] = main_geometry(value["lines"], feedback["hotspots"])
         return value
 
     def _read_evidence(self, args):
