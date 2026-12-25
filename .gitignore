@@ -3,7 +3,9 @@ data/cache/
 data/envs/
 data/tools/
 data/private/
-data/assets/models/
+data/models/
+build/
+dist/
 **/__pycache__/
 **/*.egg-info/
 **/node_modules/

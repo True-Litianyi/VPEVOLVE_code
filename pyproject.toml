@@ -5,20 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vpevolve"
 version = "0.4.0"
-description = "Evidence-guided OPC recipe evolution with a Pi agent harness"
+description = "VPEvolve: Self-evolving Virtual Process Engineer for OPC recipe optimization"
 requires-python = ">=3.12"
 license = "Apache-2.0"
-license-files = ["LICENSE", "src/vpevolve/evolution/experience/ace_prompts/LICENSE.txt"]
+license-files = ["LICENSE", "third_party/licenses/ace.LICENSE"]
 dependencies = ["numpy==2.2.6", "klayout==0.30.4.post1"]
 
 [project.scripts]
 vpevolve = "vpevolve.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["vpevolve", "vpevolve.*"]
 
 [tool.setuptools.package-data]
-"vpevolve.harness" = ["pi/*.ts"]
-"vpevolve.evolution" = ["skills/*.md"]
-
-"vpevolve.evolution.experience.ace_prompts" = ["LICENSE.txt"]
+"vpevolve.runtimes.pi" = ["host.ts"]
+"vpevolve" = ["process_manual.md"]
