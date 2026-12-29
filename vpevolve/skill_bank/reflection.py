@@ -94,7 +94,14 @@ REFLECTION_CONTEXT = """
 """
 
 
-def failed_measurement_guidance(evidence):
+FAILED_MEASUREMENT_LIMITS = (
+    "State effects as measurement unavailable and physical response unknown; "
+    "keep proposed explanations unverified. Retained local rules and guessed "
+    "parameter names are not newly changed controls."
+)
+
+
+def failed_measurement_context(evidence):
     failed = [
         {
             "trial_id": e["id"],
@@ -112,13 +119,7 @@ def failed_measurement_guidance(evidence):
         "\nFailed-measurement recording contract: "
         + json.dumps(failed, ensure_ascii=False)
         + "\nDescribe the observed execution/measurement error, not a physical failure or a proven cause. "
-        "Do not infer that Calibre failed, that PVB worsened, or that a parameter bound was established. "
-        "A useful diagnostic judgment may use ADD with that trial in supports, counterexamples=[], "
-        "and the listed actual_intervention_keys. State effects as measurement unavailable and physical "
-        "response unknown; keep proposed explanations unverified. Retained local rules and guessed "
-        "parameter names are not newly changed controls. Do not rewrite a prior physical judgment "
-        "using this failed measurement as a counterexample. If no new judgment is useful, submit "
-        "an empty operations list; the immutable failure evidence is still retained."
+        "Do not infer that Calibre failed, that PVB worsened, or that a parameter bound was established."
     )
 
 
@@ -155,7 +156,10 @@ def reflection_prompt(evidence, judgments):
         "No error is required: if the prediction matched, state that directly. "
         "Tag only judgments actually used; keep speculative explanations explicitly unverified."
     )
-    return prompt + failed_measurement_guidance([evidence])
+    failure = failed_measurement_context([evidence])
+    if failure:
+        prompt += f"{failure} {FAILED_MEASUREMENT_LIMITS}"
+    return prompt
 
 
 def reflect(tools, runtime, invocation):

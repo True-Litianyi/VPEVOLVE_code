@@ -111,7 +111,7 @@ PROPOSAL = {
                 "properties": {
                     "target": {
                         "type": "string",
-                        "description": "Exact numeric string line ID from inspect_state.lines[].id. Use the current recipe ID, not a command name or a key from a previous trial.",
+                        "description": "Use the exact numeric string line ID from inspect_state.lines[].id for the line to edit in the current recipe.",
                     },
                     "action": {"enum": ["replace", "delete", "insert_after"]},
                     "lines": {"type": "array", "items": STRING},

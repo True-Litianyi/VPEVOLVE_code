@@ -8,7 +8,7 @@ from ..runtimes.base import SessionCallLimit
 from ..vpe_harness.observation import evidence_summary
 from ..vpe_harness.search import planning_context, search_context
 from .experiment_guidance import edit_context
-from .reflection import failed_measurement_guidance
+from .reflection import FAILED_MEASUREMENT_LIMITS, failed_measurement_context
 from .validation import intervention_keys, topic_keys
 
 CURATOR_SYSTEM = (
@@ -87,7 +87,17 @@ list when no revision is justified. Do not fabricate evidence IDs.
     prompt += "\nRecent actual evidence=" + json.dumps(
         [evidence_summary(e) for e in recent], ensure_ascii=False
     )
-    prompt += failed_measurement_guidance(recent)
+    failure = failed_measurement_context(recent)
+    if failure:
+        prompt += (
+            f"{failure} "
+            "A useful diagnostic judgment may use ADD with that trial in supports, counterexamples=[], "
+            "and the listed actual_intervention_keys. "
+            f"{FAILED_MEASUREMENT_LIMITS} "
+            "Do not rewrite a prior physical judgment using this failed measurement as a counterexample. "
+            "If no new judgment is useful, submit an empty operations list; the immutable failure evidence "
+            "is still retained."
+        )
     prompt += "\n" + process_manual()
     return prompt
 
