@@ -518,6 +518,41 @@ class HarnessTests(unittest.TestCase):
         ):
             self.assertNotIn(term, manual)
 
+    def test_operation_target_is_a_current_line_id(self):
+        tools = {item["name"]: item for item in ROLE_TOOLS["actor"]}
+        proposal = tools["compile_candidate"]["parameters"]["properties"]["proposal"]
+        operations = proposal["properties"]["operations"]
+        target = operations["items"]["properties"]["target"]
+        self.assertEqual(target["type"], "string")
+        self.assertIn("inspect_state.lines[].id", target["description"])
+        self.assertNotIn("recipe ID", target["description"])
+        deck = self.deck.read_text()
+        current = editable(deck)
+        line = next(r for r in current["lines"] if r["command"] == "OPC_ITERATION")
+        operation = dict(action="replace", target=line["id"], lines=["OPC_ITERATION 4"])
+        self.assertIn("OPC_ITERATION 4", apply_operations(deck, [operation]))
+        for wrong_id in (current["parent_sha256"], line["command"]):
+            with self.assertRaisesRegex(ValueError, "unknown_or_protected_target"):
+                apply_operations(deck, [dict(operation, target=wrong_id)])
+
+    def test_failed_measurement_instructions_follow_role_permissions(self):
+        for status in ("evaluation_failed", "measured"):
+            trial = {
+                "id": "trial-1",
+                "status": status,
+                "measurement_valid": False,
+                "proposal": {"expected": "Lower Max EPE"},
+                "error": {"type": "missing_measurement"},
+            }
+            reflection = reflection_prompt(trial, [])
+            revision = curator_prompt("", 0, {trial["id"]: trial}, [])
+            for text in (reflection, revision):
+                self.assertIn("missing_measurement", text)
+                self.assertIn('"physical_effect": "unknown"', text)
+            for term in ("ADD", "empty operations list", "update_experience"):
+                self.assertNotIn(term, reflection)
+                self.assertIn(term, revision)
+
     def test_geometry_uses_main_controls_and_all_iteration_blocks(self):
         base = self.deck.read_text()
         edges = [{"target_edge_length_um": n} for n in (0.135, 0.2, 0.27)]
@@ -533,14 +568,26 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(
             main_geometry(catalog(base), edges[1:])["shorter_than_minlen"], 0
         )
-        self.assertNotIn("scale_test", geometry)
+        fields = {
+            "main_nm",
+            "iteration_blocks",
+            "steps",
+            "step_over_min_piece",
+            "travel_ceiling_nm",
+            "interpretation",
+        }
+        threshold_fields = {
+            "minlen_nm",
+            "visible_edge_lengths_nm",
+            "shorter_than_minlen",
+        }
+        self.assertEqual(set(geometry), fields | threshold_fields)
         changed = base.replace(" -minlen 0.200", "").replace(
             "OPC_ITERATION 5", "OPC_ITERATION 4"
         )
         updated = main_geometry(catalog(changed), edges)
         self.assertEqual(updated["travel_ceiling_nm"], 45)
-        self.assertNotIn("minlen_nm", updated)
-        self.assertNotIn("shorter_than_minlen", updated)
+        self.assertEqual(set(updated), fields)
 
     def test_numeric_trial_order_after_reload(self):
         self.state["evidence"] = {
